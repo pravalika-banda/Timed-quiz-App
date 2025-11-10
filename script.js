@@ -2,7 +2,10 @@ const questionContainer = document.getElementById("question-container");
 const optionsContainer = document.getElementById("options-container");
 const timerEl = document.getElementById("time-left");
 const nextBtn = document.getElementById("next-btn");
+const previousBtn=document.getElementById("previous-btn");
 const lineProgress=document.querySelector(".line-progress");
+const timercontainer=document.querySelector(".timer-container");
+const mainContainer=document.querySelector(".main-container");
 
 let questions = [
   {
@@ -159,18 +162,29 @@ function nextQuestion() {
 // Show final result
 function showResult() {
   clearInterval(countdown);
-  let ResultHTML = `<h2>Quiz Finished!</h2>
-  <p>Your Score: ${score} / ${questions.length}</p>`;
+  let ResultHTML = `<h2 class="result-heading>Quiz Finished!</h2>
+  <p class="score-text">Your Score: ${score} / ${questions.length}</p>`;
 
   if (score>5){
-       ResultHTML+=`<h2 style="color:green" >Great JOB</h2>` 
+       ResultHTML+=`<h2 class="Great-job-text" style="color:green" >Great JOB</h2>
+       <p class="message-text">You really nailed it! Keep up the great work </p>`
+       
+    // BOOM! Confetti effect
+    confetti({
+      particleCount: 200,     // number of confetti
+      spread: 100,            // how wide it spreads
+      origin: { y: 0.6 }      // where it starts
+    });
   }
   else{
-    ResultHTML+=`<h2 style="color:red"> keep practising</h2>`
+    ResultHTML+=`<h2 class="keep-practising-text" style="color:red"> keep practising</h2>
+     <p class="message-text">Dont worry, youll get better with a little more effort </p`
   }
   questionContainer.innerHTML=ResultHTML;
   optionsContainer.innerHTML = "";
+  mainContainer.removeChild(timercontainer);
   nextBtn.style.display = "none";
+  previousBtn.style.display="none";
 }
 
 nextBtn.onclick = () => {

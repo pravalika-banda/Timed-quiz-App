@@ -22,7 +22,7 @@ body {
 /* Bottom 70% white background */
 .bottom {
   height: 70%;
-  background-color: #ffffff;
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
 }
 
 /* ------------------ MAIN CONTAINER ------------------ */
@@ -119,10 +119,18 @@ body {
 .wrong {
   background-color: #ffadad !important;
 }
+/* ------------------ BUTTONS CONTAINER ------------------ */
+.buttons-container {
+  display: flex;                /* Places buttons side by side in a row */
+  justify-content:center;      /* Centers both buttons horizontally */
+  align-items: center;          /* Aligns them vertically in the same line */
+  gap: 15px;                    /* Adds space between buttons */
+  flex-wrap: wrap;              /* Allows buttons to wrap on small screens (for responsiveness) */
+  width: 100%;                  /* Ensures it uses full available width */
+}
 
 /* ------------------ NEXT BUTTON ------------------ */
 .next-btn {
-  margin-top: 25px;
   background: linear-gradient(to right, #6a11cb, #2575fc);
   color: #ffffff;
   border: none;
@@ -131,11 +139,12 @@ body {
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  display: block;
-  width: 100%;
+  width: 150px;                 /* Fixed width so both buttons stay equal size */
   transition: all 0.3s ease;
+  text-align: center;           /* Centers button text */
 }
 
+/* Hover effect */
 .next-btn:hover {
   opacity: 0.9;
 }
@@ -256,6 +265,10 @@ body {
   .Top {
     height: 25%;
   }
+  .buttons-container {
+    flex-direction: column;     /* Stacks buttons vertically on very small screens */
+    gap: 10px;                  /* Reduces space between them */
+  }
 
   .bottom {
     height: 75%;
@@ -311,4 +324,72 @@ body {
     height: auto;
     border-radius: 8px;
   }
+}
+/* ------------ RESULT SECTION STYLES ------------ */
+.result-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 15px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.score-text {
+  background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+  color: white;
+  font-size: 1.4rem;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  width: fit-content;
+  margin: 0 auto 20px auto;
+  transition: transform 0.3s ease;
+}
+
+.score-text:hover {
+  transform: scale(1.05);
+}
+
+/* Great Job Text */
+.great-job-text {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2ecc71;
+  text-align: center;
+  text-shadow: 0px 0px 15px rgba(46, 204, 113, 0.5);
+  animation: pulseGreen 1.5s infinite;
+}
+
+@keyframes pulseGreen {
+  0% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.9; }
+}
+
+/* Keep Practising Text */
+.keep-practising-text {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #e74c3c;
+  text-align: center;
+  text-shadow: 0px 0px 15px rgba(231, 76, 60, 0.5);
+  animation: pulseRed 1.5s infinite;
+}
+
+@keyframes pulseRed {
+  0% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.9; }
+}
+
+/* Message Text under Great Job / Keep Practising */
+.message-text {
+  text-align: center;
+  color: #555;
+  font-size: 1.1rem;
+  margin-top: 10px;
+  font-style: italic;
 }
