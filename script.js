@@ -159,8 +159,16 @@ function nextQuestion() {
 // Show final result
 function showResult() {
   clearInterval(countdown);
-  questionContainer.innerHTML = `<h2>Quiz Finished!</h2>
-    <p>Your Score: ${score} / ${questions.length}</p>`;
+  let ResultHTML = `<h2>Quiz Finished!</h2>
+  <p>Your Score: ${score} / ${questions.length}</p>`;
+
+  if (score>5){
+       ResultHTML+=`<h2 style="color:green" >Great JOB</h2>` 
+  }
+  else{
+    ResultHTML+=`<h2 style="color:red"> keep practising</h2>`
+  }
+  questionContainer.innerHTML=ResultHTML;
   optionsContainer.innerHTML = "";
   nextBtn.style.display = "none";
 }
