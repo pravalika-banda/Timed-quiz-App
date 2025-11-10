@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brain Quiz</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="Top"></div>
+    <div class="bottom"></div>
+    <div class="main-container">
+      <div class="quiz-header">
+          <h1 class="quiz-title">Brain Power Quiz</h1>
+        </div>
+      <div class="quiz-container">
+        <div class="question-section">
+          <div id="question-container" class="question-text"></div>
+          <div id="options-container" class="options"></div>
+        </div>
+        <button id="next-btn" class="next-btn">Next</button>
+      </div>
+       
+
+   <div class="timer-container">
+       <div class="circular-timer">
+         <svg class="progress-ring" width="120" height="120">
+           <circle class="progress-ring__background" cx="60" cy="60" r="54" />
+           <circle class="progress-ring__circle" cx="60" cy="60" r="54" />
+        </svg>
+        <div class="timer-text" id="time-left">10</div>
+      </div>
+      
+      <div class="line-timer">
+        <div class="line-progress"></div>
+    </div>
+   </div>
+
+    </div>
+  </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
